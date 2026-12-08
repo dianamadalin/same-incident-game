@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply m-0 bg-paper text-ink;
+    font-family: Outfit, 'Avenir Next', 'Segoe UI', sans-serif;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  mark {
+    background: #ffe08a;
+    color: inherit;
+    padding: 0 0.12em;
+    border-radius: 0.15em;
+  }
+}
+
+@layer components {
+  .choice {
+    @apply flex min-h-[4.25rem] w-full items-center rounded-2xl border-2 border-navy/15 bg-white px-4 py-3 text-left text-lg font-semibold leading-tight text-navy shadow-sm transition active:scale-[0.99];
+  }
+
+  .choice[aria-pressed='true'] {
+    @apply border-navy bg-navy text-paper;
+  }
+
+  .host-control {
+    @apply min-h-14 rounded-xl px-4 text-base font-semibold transition disabled:cursor-not-allowed disabled:opacity-70;
+  }
+
+  .host-control-idle {
+    @apply bg-white/10 text-white/35;
+  }
+
+  .host-control-live {
+    @apply bg-rust text-white shadow-sheet;
+  }
+}
